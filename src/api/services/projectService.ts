@@ -8,7 +8,7 @@ const MOCK_PROJECTS: IProject[] = [
   {
     id: '1',
     title: 'Kitchen Remodel',
-    location: 'Oakland, CA',
+    location: 'Sydney, New South Wales',
     startDate: '2025-09-20',
     endDate: '2025-11-15',
     budget: 18500,
@@ -24,7 +24,7 @@ const MOCK_PROJECTS: IProject[] = [
   {
     id: '2',
     title: 'Garden',
-    location: 'San Francisco, CA',
+    location: 'Brisbane, Queensland',
     startDate: '2025-10-12',
     endDate: '2025-11-05',
     budget: 5000,

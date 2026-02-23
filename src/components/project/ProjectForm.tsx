@@ -15,6 +15,7 @@ import SelectField from "../common/SelectField";
 import Button from "../common/Button";
 import StepIndicator from "../common/StepIndicator";
 import DatePickerField from "../common/DatePickerField";
+import DateRangePickerModal from "../common/DateRangePickerModal";
 import { IAddTradePayload, ICreateProjectRequest } from "../../interfaces";
 import {
   RateType,
@@ -62,6 +63,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ onSubmit, onCancel }) => {
   const [tradePickerVisible, setTradePickerVisible] = useState(false);
   const [rateTypePickerVisible, setRateTypePickerVisible] = useState(false);
   const [activeTradeIndex, setActiveTradeIndex] = useState(0);
+  const [datePickerVisible, setDatePickerVisible] = useState(false);
 
   const handleNext = () => {
     if (!title.trim()) {
@@ -110,13 +112,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ onSubmit, onCancel }) => {
     });
   };
 
-  const handleDateInput = (setter: (v: string) => void) => {
-    // Simple date input prompt — in production use a proper date picker library
-    Alert.prompt
-      ? Alert.prompt("Enter Date", "Format: DD/MM/YYYY", (text: string) =>
-          setter(text),
-        )
-      : setter(new Date().toLocaleDateString("en-GB"));
+  const handleDateApply = (start: string, end: string) => {
+    setStartDate(start);
+    setEndDate(end);
+    setDatePickerVisible(false);
   };
 
   const openTradePicker = (index: number) => {
@@ -149,13 +148,13 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ onSubmit, onCancel }) => {
         <DatePickerField
           label="Start Date"
           value={startDate}
-          onPress={() => handleDateInput(setStartDate)}
+          onPress={() => setDatePickerVisible(true)}
           containerStyle={styles.dateField}
         />
         <DatePickerField
           label="End Date"
           value={endDate}
-          onPress={() => handleDateInput(setEndDate)}
+          onPress={() => setDatePickerVisible(true)}
           containerStyle={styles.dateField}
         />
       </View>
@@ -327,6 +326,15 @@ const ProjectForm: React.FC<ProjectFormProps> = ({ onSubmit, onCancel }) => {
           updateTrade(activeTradeIndex, { rateType: value as RateType }),
         () => setRateTypePickerVisible(false),
       )}
+
+      {/* Date range picker modal */}
+      <DateRangePickerModal
+        visible={datePickerVisible}
+        startDate={startDate}
+        endDate={endDate}
+        onApply={handleDateApply}
+        onCancel={() => setDatePickerVisible(false)}
+      />
     </ScrollView>
   );
 };

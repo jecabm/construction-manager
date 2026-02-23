@@ -3,6 +3,7 @@ export { default as Card } from './Card';
 export { default as Badge } from './Badge';
 export { default as Input } from './Input';
 export { default as DatePickerField } from './DatePickerField';
+export { default as DateRangePickerModal } from './DateRangePickerModal';
 export { default as ProgressBar } from './ProgressBar';
 export { default as TabFilter } from './TabFilter';
 export { default as IconLabel } from './IconLabel';
